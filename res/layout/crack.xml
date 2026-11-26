@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#0d0f13"
+    android:padding="12dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="撞库台"
+        android:textColor="#7aa2ff"
+        android:textSize="18sp"
+        android:textStyle="bold" />
+
+    <EditText
+        android:id="@+id/url"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="网址（自动找页面里的哈希并撞）"
+        android:textColorHint="#666b7a"
+        android:textColor="#e7e9ee"
+        android:inputType="textUri"
+        android:singleLine="true"
+        android:textSize="13sp" />
+
+    <Button
+        android:id="@+id/btnHashScan"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="从网址抓哈希并撞库" />
+
+    <EditText
+        android:id="@+id/hash"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="粘贴哈希或 Base64"
+        android:inputType="textNoSuggestions"
+        android:textColorHint="#666b7a"
+        android:textColor="#e7e9ee"
+        android:textSize="13sp"
+        android:fontFamily="monospace" />
+
+    <EditText
+        android:id="@+id/salt"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="盐（可空）"
+        android:textColorHint="#666b7a"
+        android:textColor="#e7e9ee"
+        android:textSize="13sp"
+        android:singleLine="true" />
+
+    <EditText
+        android:id="@+id/iter"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="PBKDF2 迭代数（可空）"
+        android:inputType="number"
+        android:textColorHint="#666b7a"
+        android:textColor="#e7e9ee"
+        android:textSize="13sp"
+        android:singleLine="true" />
+
+    <EditText
+        android:id="@+id/budget"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="预算（万条，默认 1000；深度模式才生效）"
+        android:inputType="number"
+        android:textColorHint="#666b7a"
+        android:textColor="#e7e9ee"
+        android:textSize="13sp"
+        android:singleLine="true" />
+
+    <ProgressBar
+        android:id="@+id/pb"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:max="100" />
+
+    <TextView
+        android:id="@+id/prog"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="就绪"
+        android:textColor="#8a92a2"
+        android:textSize="12sp"
+        android:paddingBottom="4dp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btnCrack"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="wrap_content"
+            android:text="撞库" />
+
+        <Button
+            android:id="@+id/btnB64"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="wrap_content"
+            android:text="Base64 解码" />
+
+        <Button
+            android:id="@+id/btnSelf"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="wrap_content"
+            android:text="自检" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btnDeep"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="wrap_content"
+            android:text="深度模式" />
+
+        <Button
+            android:id="@+id/btnImport"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="wrap_content"
+            android:text="导入词表" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="#15181e">
+
+        <TextView
+            android:id="@+id/cout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="10dp"
+            android:textColor="#cfd6e2"
+            android:textSize="12sp"
+            android:fontFamily="monospace"
+            android:textIsSelectable="true" />
+    </ScrollView>
+</LinearLayout>

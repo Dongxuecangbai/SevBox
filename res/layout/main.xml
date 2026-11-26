@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#0b0d11"
+    android:padding="14dp">
+
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="SecBox" android:textColor="#7aa2ff" android:textSize="22sp"
+        android:textStyle="bold" android:letterSpacing="0.06" />
+
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="一次检查 · 两个模式" android:textColor="#6b7488"
+        android:textSize="11sp" android:paddingBottom="12dp" />
+
+    <EditText android:id="@+id/url" android:layout_width="match_parent"
+        android:layout_height="48dp" android:background="@drawable/bg_input"
+        android:hint="网址或域名（站点体检）" android:paddingLeft="14dp"
+        android:paddingRight="14dp" android:textColorHint="#5d6577"
+        android:textColor="#e7e9ee" android:inputType="textUri"
+        android:singleLine="true" android:textSize="14sp" />
+
+    <EditText android:id="@+id/param" android:layout_width="match_parent"
+        android:layout_height="0dp" android:visibility="gone"
+        android:inputType="text" android:text="" />
+
+    <EditText android:id="@+id/relay" android:layout_width="match_parent"
+        android:layout_height="0dp" android:visibility="gone"
+        android:inputType="textUri" android:text="" />
+
+    <LinearLayout android:id="@+id/paramChips" android:layout_width="wrap_content"
+        android:layout_height="0dp" android:visibility="gone"
+        android:orientation="horizontal" />
+
+    <LinearLayout android:id="@+id/urlChips" android:layout_width="wrap_content"
+        android:layout_height="0dp" android:visibility="gone"
+        android:orientation="horizontal" />
+
+    <Button android:id="@+id/btnGrab" android:layout_width="match_parent"
+        android:layout_height="52dp" android:layout_marginTop="14dp"
+        android:background="@drawable/btn" android:text="站点体检"
+        android:textColor="#e7e9ee" android:textSize="16sp" />
+
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="8dp" android:orientation="horizontal">
+
+        <Button android:id="@+id/btnSqli" android:layout_width="0dp"
+            android:layout_weight="0" android:layout_height="0dp"
+            android:visibility="gone" android:text="" />
+
+        <Button android:id="@+id/btnTriage" android:layout_width="0dp"
+            android:layout_weight="1" android:layout_height="48dp"
+            android:background="@drawable/btn"
+            android:text="APK 体检" android:textColor="#e7e9ee" android:textSize="14sp" />
+
+        <Button android:id="@+id/btnCrack" android:layout_width="0dp"
+            android:layout_weight="0" android:layout_height="0dp"
+            android:visibility="gone" android:text="" />
+    </LinearLayout>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="8dp" android:orientation="horizontal">
+
+        <Button android:id="@+id/btnReports" android:layout_width="0dp"
+            android:layout_weight="1" android:layout_height="46dp"
+            android:layout_marginRight="8dp" android:background="@drawable/btn"
+            android:text="报告" android:textColor="#aef5c8" android:textSize="14sp" />
+
+        <Button android:id="@+id/btnProxy" android:layout_width="0dp"
+            android:layout_weight="1" android:layout_height="46dp"
+            android:background="@drawable/btn" android:text="代理线"
+            android:textColor="#e7e9ee" android:textSize="14sp" />
+
+        <Button android:id="@+id/btnIcp" android:layout_width="0dp"
+            android:layout_weight="1" android:layout_height="46dp"
+            android:layout_marginLeft="8dp" android:background="@drawable/btn"
+            android:text="查备案" android:textColor="#e7e9ee" android:textSize="14sp" />
+
+        <Button android:id="@+id/btnClear" android:layout_width="0dp"
+            android:layout_weight="0" android:layout_height="0dp"
+            android:visibility="gone" android:text="" />
+
+        <Button android:id="@+id/btnRecon" android:layout_width="0dp"
+            android:layout_weight="0" android:layout_height="0dp"
+            android:visibility="gone" android:text="" />
+    </LinearLayout>
+
+    <TextView android:id="@+id/status" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:paddingTop="10dp"
+        android:paddingBottom="6dp" android:text="就绪"
+        android:textColor="#6b7488" android:textSize="12sp" />
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center_vertical">
+
+        <ProgressBar android:id="@+id/pb" style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="0dp" android:layout_weight="1"
+            android:layout_height="4dp" android:indeterminate="true"
+            android:visibility="gone" />
+
+        <Button android:id="@+id/btnCopy" android:layout_width="wrap_content"
+            android:layout_height="36dp" android:layout_marginLeft="8dp"
+            android:background="@drawable/btn" android:text="复制"
+            android:textColor="#aef5c8" android:textSize="12sp" />
+    </LinearLayout>
+
+    <ScrollView android:id="@+id/scroller" android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" android:background="@drawable/bg_card">
+
+        <TextView android:id="@+id/out" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:padding="14dp"
+            android:textColor="#c8d0de" android:textSize="12sp"
+            android:lineSpacingExtra="3dp" android:textIsSelectable="true"
+            android:fontFamily="monospace" />
+    </ScrollView>
+</LinearLayout>

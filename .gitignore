@@ -1,0 +1,18 @@
+# 构建产物
+*.apk
+*.idsig
+build/
+gen/
+cls/
+dex/
+*.class
+
+# 签名与密钥：绝对不要提交
+*.keystore
+*.jks
+*.p12
+local.properties
+
+# 运行期数据
+*.db
+*.log
